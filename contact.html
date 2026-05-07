@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Grand Hotel - Contactez-nous, trouvez notre adresse et envoyez-nous un message." />
+    <title>Grand Hotel - Contact</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+    <!-- ============================================================
+         NAVIGATION PRINCIPALE
+         ============================================================ -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">GRAND HOTEL</a>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="chambres.html">Chambres</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="btn-nav">Connexion</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ============================================================
+         CONTENU PRINCIPAL
+         ============================================================ -->
+    <main>
+
+        <!-- ---- Banniere de la page ---- -->
+        <div class="page-banner">
+            <h1>Contactez-nous</h1>
+            <p>Notre equipe est a votre disposition 24h/24, 7j/7</p>
+        </div>
+
+
+        <!-- ---- Section Contact : informations + formulaire ---- -->
+        <section id="contact">
+            <h2 class="titre-section">Nous Contacter</h2>
+            <p class="sous-titre-section">Ecrivez-nous ou venez nous rendre visite directement</p>
+
+            <div class="grille-contact">
+
+                <!-- Colonne gauche : informations de contact -->
+                <div class="infos-contact">
+                    <h3>Informations</h3>
+
+                    <ul>
+                        <li>
+                            <strong>Adresse</strong>
+                            12, Avenue des Roses, Centre-ville, 20000 Casablanca, Maroc
+                        </li>
+                        <li>
+                            <strong>Telephone</strong>
+                            +212 5 22 XX XX XX
+                        </li>
+                        <li>
+                            <strong>Fax</strong>
+                            +212 5 22 XX XX XY
+                        </li>
+                        <li>
+                            <strong>Email</strong>
+                            contact@grandhotel.ma
+                        </li>
+                        <li>
+                            <strong>Horaires d'accueil</strong>
+                            Reception ouverte 24h/24, 7j/7
+                        </li>
+                        <li>
+                            <strong>Check-in / Check-out</strong>
+                            Arrivee a partir de 14h00 &mdash; Depart avant 12h00
+                        </li>
+                    </ul>
+
+                    <!-- Emplacement reserve a la carte geographique -->
+                    <div class="carte-placeholder">
+                        Carte interactive &mdash; 12, Avenue des Roses, Casablanca
+                    </div>
+                </div>
+
+
+                <!-- Colonne droite : formulaire de contact -->
+                <div class="formulaire-contact">
+                    <h3>Envoyer un message</h3>
+
+                    <form id="form-contact" novalidate>
+
+                        <div class="ligne-champs">
+                            <div class="groupe-champ">
+                                <label for="prenom-contact">Prenom</label>
+                                <input
+                                    type="text"
+                                    id="prenom-contact"
+                                    name="prenom"
+                                    placeholder="Votre prenom"
+                                />
+                            </div>
+                            <div class="groupe-champ">
+                                <label for="nom-contact">Nom</label>
+                                <input
+                                    type="text"
+                                    id="nom-contact"
+                                    name="nom"
+                                    placeholder="Votre nom"
+                                />
+                            </div>
+                        </div>
+
+                        <div class="groupe-champ">
+                            <label for="email-contact">Adresse email</label>
+                            <input
+                                type="email"
+                                id="email-contact"
+                                name="email"
+                                placeholder="exemple@domaine.com"
+                            />
+                        </div>
+
+                        <div class="groupe-champ">
+                            <label for="sujet-contact">Sujet</label>
+                            <select id="sujet-contact" name="sujet">
+                                <option value="">-- Choisissez un sujet --</option>
+                                <option value="reservation">Demande de reservation</option>
+                                <option value="info">Demande d'information</option>
+                                <option value="reclamation">Reclamation</option>
+                                <option value="groupe">Reservation de groupe</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                        </div>
+
+                        <div class="groupe-champ">
+                            <label for="message-contact">Votre message</label>
+                            <textarea
+                                id="message-contact"
+                                name="message"
+                                placeholder="Ecrivez votre message ici..."
+                            ></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-principal" style="width:100%;">
+                            Envoyer le message
+                        </button>
+
+                        <!-- Message de confirmation apres envoi -->
+                        <div class="message-succes" id="succes-contact"></div>
+
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ---- Section photo de la reception ---- -->
+        <section id="apropos">
+            <img src="images/Hotel.jpg" alt="Equipe de la reception du Grand Hotel" />
+            <div class="apropos-texte">
+                <h2>Notre equipe a votre service</h2>
+                <p>
+                    Les equipes du Grand Hotel sont formees aux plus hauts standards de
+                    l'industrie hoteliere pour vous offrir un accueil chaleureux et
+                    un service personnalise en toutes circonstances.
+                </p>
+                <p>
+                    N'hesitez pas a nous contacter pour toute demande particuliere,
+                    reservation de groupe ou organisation d'evenements.
+                </p>
+                <a href="reservation.html" class="btn-secondaire">Faire une reservation</a>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ============================================================
+         PIED DE PAGE
+         ============================================================ -->
+    <footer>
+        <p>
+            &copy; 2026 <span>Grand Hotel</span>. Tous droits reserves. &mdash;
+            <a href="index.html">Accueil</a> |
+            <a href="chambres.html">Chambres</a> |
+            <a href="services.html">Services</a> |
+            <a href="contact.html">Contact</a>
+        </p>
+    </footer>
+
+    <script src="js/main.js"></script>
+
+</body>
+</html>

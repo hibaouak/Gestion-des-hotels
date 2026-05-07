@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Grand Hotel - Creer votre espace client." />
+    <title>Grand Hotel - Inscription</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+    <!-- ============================================================
+         NAVIGATION PRINCIPALE
+         ============================================================ -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">GRAND HOTEL</a>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="chambres.html">Chambres</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="btn-nav">Connexion</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ============================================================
+         CONTENU PRINCIPAL : Formulaire d'inscription centre
+         ============================================================ -->
+    <main class="page-auth">
+
+        <div class="formulaire-container">
+
+            <h2>Creer un compte</h2>
+            <p class="sous-titre">Rejoignez le Grand Hotel et gerez vos reservations facilement</p>
+
+            <!-- Formulaire d'inscription -->
+            <form id="form-inscription" novalidate>
+
+                <!-- Prenom et Nom -->
+                <div class="ligne-champs">
+                    <div class="groupe-champ">
+                        <label for="prenom-ins">Prenom</label>
+                        <input
+                            type="text"
+                            id="prenom-ins"
+                            name="prenom"
+                            placeholder="Votre prenom"
+                            autocomplete="given-name"
+                        />
+                        <span class="erreur" id="erreur-prenom-ins"></span>
+                    </div>
+                    <div class="groupe-champ">
+                        <label for="nom-ins">Nom</label>
+                        <input
+                            type="text"
+                            id="nom-ins"
+                            name="nom"
+                            placeholder="Votre nom"
+                            autocomplete="family-name"
+                        />
+                        <span class="erreur" id="erreur-nom-ins"></span>
+                    </div>
+                </div>
+
+                <!-- Adresse email -->
+                <div class="groupe-champ">
+                    <label for="email-ins">Adresse email</label>
+                    <input
+                        type="email"
+                        id="email-ins"
+                        name="email"
+                        placeholder="exemple@domaine.com"
+                        autocomplete="email"
+                    />
+                    <span class="erreur" id="erreur-email-ins"></span>
+                </div>
+
+                <!-- Telephone (optionnel) -->
+                <div class="groupe-champ">
+                    <label for="telephone-ins">Telephone (optionnel)</label>
+                    <input
+                        type="tel"
+                        id="telephone-ins"
+                        name="telephone"
+                        placeholder="+212 6XX XXX XXX"
+                        autocomplete="tel"
+                    />
+                    <span class="erreur" id="erreur-telephone-ins"></span>
+                </div>
+
+                <!-- Mot de passe -->
+                <div class="groupe-champ">
+                    <label for="mdp-ins">Mot de passe</label>
+                    <input
+                        type="password"
+                        id="mdp-ins"
+                        name="motdepasse"
+                        placeholder="Au moins 6 caracteres"
+                        autocomplete="new-password"
+                    />
+                    <span class="erreur" id="erreur-mdp-ins"></span>
+                </div>
+
+                <!-- Confirmation du mot de passe -->
+                <div class="groupe-champ">
+                    <label for="confirmer-mdp-ins">Confirmer le mot de passe</label>
+                    <input
+                        type="password"
+                        id="confirmer-mdp-ins"
+                        name="confirmation"
+                        placeholder="Repetez votre mot de passe"
+                        autocomplete="new-password"
+                    />
+                    <span class="erreur" id="erreur-confirmer-mdp-ins"></span>
+                </div>
+
+                <!-- Acceptation des conditions -->
+                <div class="groupe-champ checkbox">
+                    <input type="checkbox" id="conditions-ins" name="conditions" />
+                    <label for="conditions-ins">
+                        J'accepte les conditions d'utilisation et la politique de confidentialite
+                        du Grand Hotel.
+                    </label>
+                </div>
+                <span class="erreur" id="erreur-conditions-ins"></span>
+
+                <!-- Bouton de soumission -->
+                <button type="submit" class="btn-principal" style="width:100%; margin-top:12px;">
+                    Creer mon compte
+                </button>
+
+                <!-- Message de succes -->
+                <div class="message-succes" id="succes-inscription"></div>
+
+            </form>
+
+            <!-- Lien vers la connexion -->
+            <p class="lien-auth">
+                Deja un compte ?
+                <a href="login.html">Se connecter</a>
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <!-- ============================================================
+         PIED DE PAGE
+         ============================================================ -->
+    <footer>
+        <p>
+            &copy; 2026 <span>Grand Hotel</span>. Tous droits reserves. &mdash;
+            <a href="index.html">Accueil</a> |
+            <a href="reservation.html">Reservation</a>
+        </p>
+    </footer>
+
+    <script src="js/main.js"></script>
+
+</body>
+</html>

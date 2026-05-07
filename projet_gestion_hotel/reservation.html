@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Grand Hotel - Formulaire de reservation en ligne." />
+    <title>Grand Hotel - Reservation</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+    <!-- ============================================================
+         NAVIGATION PRINCIPALE
+         ============================================================ -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">GRAND HOTEL</a>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="chambres.html">Chambres</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="btn-nav">Connexion</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ============================================================
+         CONTENU PRINCIPAL
+         ============================================================ -->
+    <main>
+
+        <!-- ---- Banniere de la page ---- -->
+        <div class="page-banner">
+            <h1>Reservation</h1>
+            <p>Remplissez le formulaire ci-dessous et nous confirmerons votre sejour</p>
+        </div>
+
+
+        <!-- ---- Formulaire de reservation ---- -->
+        <section id="reservation">
+            <h2 class="titre-section">Votre Reservation</h2>
+            <p class="sous-titre-section">Tous les champs marques sont obligatoires</p>
+
+            <form id="form-reservation" novalidate>
+
+                <!-- Nom et prenom -->
+                <div class="formulaire-container formulaire-sombre">
+
+                    <div class="ligne-champs">
+                        <div class="groupe-champ">
+                            <label for="prenom-resa">Prenom</label>
+                            <input
+                                type="text"
+                                id="prenom-resa"
+                                name="prenom"
+                                placeholder="Votre prenom"
+                            />
+                            <span class="erreur" id="erreur-prenom-resa"></span>
+                        </div>
+                        <div class="groupe-champ">
+                            <label for="nom-resa">Nom</label>
+                            <input
+                                type="text"
+                                id="nom-resa"
+                                name="nom"
+                                placeholder="Votre nom"
+                            />
+                            <span class="erreur" id="erreur-nom-resa"></span>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="groupe-champ">
+                        <label for="email-resa">Adresse email</label>
+                        <input
+                            type="email"
+                            id="email-resa"
+                            name="email"
+                            placeholder="exemple@domaine.com"
+                        />
+                        <span class="erreur" id="erreur-email-resa"></span>
+                    </div>
+
+                    <!-- Dates d'arrivee et de depart -->
+                    <div class="ligne-champs">
+                        <div class="groupe-champ">
+                            <label for="arrivee-resa">Date d'arrivee</label>
+                            <input
+                                type="date"
+                                id="arrivee-resa"
+                                name="arrivee"
+                            />
+                            <span class="erreur" id="erreur-arrivee-resa"></span>
+                        </div>
+                        <div class="groupe-champ">
+                            <label for="depart-resa">Date de depart</label>
+                            <input
+                                type="date"
+                                id="depart-resa"
+                                name="depart"
+                            />
+                            <span class="erreur" id="erreur-depart-resa"></span>
+                        </div>
+                    </div>
+
+                    <!-- Choix de la chambre -->
+                    <div class="groupe-champ">
+                        <label for="chambre-resa">Type de chambre</label>
+                        <select id="chambre-resa" name="chambre">
+                            <option value="">-- Selectionner une chambre --</option>
+                            <option value="standard">Chambre Standard  - 75 $ / nuit</option>
+                            <option value="deluxe">Chambre Deluxe    - 120 $ / nuit</option>
+                            <option value="suite">Suite Prestige     - 250 $ / nuit</option>
+                        </select>
+                        <span class="erreur" id="erreur-chambre-resa"></span>
+                    </div>
+
+                    <!-- Nombre de personnes -->
+                    <div class="groupe-champ">
+                        <label for="personnes-resa">Nombre de personnes</label>
+                        <select id="personnes-resa" name="personnes">
+                            <option value="1">1 personne</option>
+                            <option value="2">2 personnes</option>
+                            <option value="3">3 personnes</option>
+                            <option value="4">4 personnes</option>
+                        </select>
+                    </div>
+
+                    <!-- Demandes speciales -->
+                    <div class="groupe-champ">
+                        <label for="demandes-resa">Demandes speciales (optionnel)</label>
+                        <textarea
+                            id="demandes-resa"
+                            name="demandes"
+                            placeholder="Allergies alimentaires, lit de bebe, etage preferences..."
+                        ></textarea>
+                    </div>
+
+                    <!-- Bouton de soumission -->
+                    <button type="submit" class="btn-principal" style="width:100%;">
+                        Confirmer la reservation
+                    </button>
+
+                    <!-- Message de succes apres soumission -->
+                    <div class="message-succes" id="succes-reservation"></div>
+
+                </div>
+
+            </form>
+        </section>
+
+    </main>
+
+
+    <!-- ============================================================
+         PIED DE PAGE
+         ============================================================ -->
+    <footer>
+        <p>
+            &copy; 2026 <span>Grand Hotel</span>. Tous droits reserves. &mdash;
+            <a href="index.html">Accueil</a> |
+            <a href="services.html">Services</a> |
+            <a href="reservation.html">Reservation</a>
+        </p>
+    </footer>
+
+    <script src="js/main.js"></script>
+
+</body>
+</html>

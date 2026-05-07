@@ -1,0 +1,911 @@
+/* ============================================================
+   style.css  —  Feuille de style principale du site
+   Grand Hotel  |  Programmation Web 2025-2026
+   ============================================================ */
+
+/* ---- 1. Variables globales (couleurs, ombres, transitions) ---- */
+:root {
+    --bleu-nuit   : #1a1a2e;
+    --or          : #c9a84c;
+    --blanc       : #ffffff;
+    --gris-clair  : #f5f5f5;
+    --gris-moyen  : #eeeeee;
+    --texte       : #333333;
+    --texte-gris  : #777777;
+    --ombre       : 0 2px 12px rgba(0, 0, 0, 0.10);
+    --ombre-forte : 0 6px 20px rgba(0, 0, 0, 0.18);
+    --rayon       : 8px;
+    --transition  : all 0.3s ease;
+}
+
+/* ---- 2. Reset de base ---- */
+* {
+    margin     : 0;
+    padding    : 0;
+    box-sizing : border-box;
+}
+
+html {
+    scroll-behavior : smooth;
+}
+
+body {
+    font-family : Georgia, 'Times New Roman', serif;
+    color       : var(--texte);
+    background  : var(--blanc);
+    line-height : 1.7;
+}
+
+/* ---- 3. Typographie générale ---- */
+h1, h2, h3, h4 {
+    line-height : 1.3;
+}
+
+a {
+    text-decoration : none;
+    color           : inherit;
+}
+
+ul {
+    list-style : none;
+}
+
+img {
+    max-width : 100%;
+    display   : block;
+}
+
+/* ---- 4. Barre de navigation ---- */
+nav {
+    background   : var(--bleu-nuit);
+    padding      : 0 40px;
+    height       : 65px;
+    display      : flex;
+    align-items  : center;
+    justify-content : space-between;
+    position     : sticky;
+    top          : 0;
+    z-index      : 1000;
+    box-shadow   : 0 2px 10px rgba(0,0,0,0.30);
+}
+
+/* Logo dans la navigation */
+nav .logo {
+    color          : var(--or);
+    font-size      : 20px;
+    letter-spacing : 3px;
+}
+
+/* Liste des liens */
+nav ul {
+    display     : flex;
+    gap         : 28px;
+    align-items : center;
+}
+
+nav ul li a {
+    color          : var(--blanc);
+    font-size      : 14px;
+    letter-spacing : 1px;
+    padding-bottom : 4px;
+    border-bottom  : 2px solid transparent;
+    transition     : var(--transition);
+}
+
+/* État survolé ET lien actif de la page courante */
+nav ul li a:hover,
+nav ul li a.active {
+    color              : var(--or);
+    border-bottom-color: var(--or);
+}
+
+/* Bouton "Connexion" dans la navigation */
+nav ul li a.btn-nav {
+    background    : var(--or);
+    color         : var(--blanc);
+    padding       : 8px 18px;
+    border-radius : var(--rayon);
+    border-bottom : none;
+}
+
+nav ul li a.btn-nav:hover {
+    background : #a8883c;
+}
+
+/* ---- 5. Bannière de sous-pages ---- */
+.page-banner {
+    background : var(--bleu-nuit);
+    padding    : 55px 40px;
+    text-align : center;
+    color      : var(--blanc);
+}
+
+.page-banner h1 {
+    font-size      : 36px;
+    letter-spacing : 3px;
+    color          : var(--or);
+    margin-bottom  : 10px;
+}
+
+.page-banner p {
+    color     : #aaaaaa;
+    font-size : 15px;
+}
+
+/* ---- 6. Titres de section partagés ---- */
+.titre-section {
+    text-align     : center;
+    font-size      : 30px;
+    color          : var(--bleu-nuit);
+    margin-bottom  : 10px;
+    letter-spacing : 1px;
+}
+
+/* Trait doré décoratif sous chaque titre */
+.titre-section::after {
+    content    : '';
+    display    : block;
+    width      : 60px;
+    height     : 3px;
+    background : var(--or);
+    margin     : 12px auto 0;
+}
+
+.sous-titre-section {
+    text-align    : center;
+    color         : var(--texte-gris);
+    font-size     : 15px;
+    margin-bottom : 50px;
+}
+
+/* Espacement commun aux sections */
+section {
+    padding : 70px 40px;
+}
+
+/* ---- 7. Section Hero (page d'accueil) ---- */
+#hero {
+    background  : linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+                  url('../images/Hotel.jpg') center / cover no-repeat;
+    min-height  : 90vh;
+    display     : flex;
+    flex-direction : column;
+    justify-content: center;
+    align-items : center;
+    text-align  : center;
+    color       : var(--blanc);
+    padding     : 40px;
+}
+
+#hero h1 {
+    font-size      : 54px;
+    letter-spacing : 5px;
+    margin-bottom  : 16px;
+}
+
+#hero p {
+    font-size     : 18px;
+    color         : #dddddd;
+    margin-bottom : 34px;
+    max-width     : 520px;
+}
+
+/* ---- 8. Boutons ---- */
+.btn-principal {
+    background    : var(--or);
+    color         : var(--blanc);
+    padding       : 14px 38px;
+    font-size     : 15px;
+    letter-spacing: 1px;
+    border-radius : var(--rayon);
+    border        : none;
+    cursor        : pointer;
+    display       : inline-block;
+    font-family   : Georgia, serif;
+    transition    : var(--transition);
+}
+
+.btn-principal:hover {
+    background : #a8883c;
+    transform  : translateY(-2px);
+}
+
+.btn-secondaire {
+    background    : transparent;
+    color         : var(--or);
+    padding       : 12px 32px;
+    font-size     : 14px;
+    letter-spacing: 1px;
+    border-radius : var(--rayon);
+    border        : 2px solid var(--or);
+    cursor        : pointer;
+    display       : inline-block;
+    font-family   : Georgia, serif;
+    transition    : var(--transition);
+}
+
+.btn-secondaire:hover {
+    background : var(--or);
+    color      : var(--blanc);
+}
+
+/* ---- 9. Section À propos ---- */
+#apropos {
+    background      : var(--blanc);
+    display         : flex;
+    gap             : 60px;
+    align-items     : center;
+    flex-wrap       : wrap;
+    justify-content : center;
+}
+
+#apropos img {
+    width         : 440px;
+    height        : 300px;
+    object-fit    : cover;
+    border-radius : var(--rayon);
+    box-shadow    : var(--ombre);
+}
+
+/* Texte à côté de l'image */
+#apropos .apropos-texte h2 {
+    font-size     : 28px;
+    color         : var(--bleu-nuit);
+    margin-bottom : 18px;
+}
+
+#apropos .apropos-texte p {
+    font-size     : 15px;
+    color         : #555555;
+    line-height   : 1.9;
+    max-width     : 420px;
+    margin-bottom : 12px;
+}
+
+/* ---- 10. Grille services (aperçu accueil) ---- */
+#services-apercu {
+    background : var(--gris-clair);
+}
+
+.grille-services {
+    display         : flex;
+    gap             : 24px;
+    justify-content : center;
+    flex-wrap       : wrap;
+}
+
+.carte-service {
+    background    : var(--blanc);
+    border-radius : var(--rayon);
+    padding       : 32px 24px;
+    text-align    : center;
+    width         : 200px;
+    border-top    : 3px solid transparent;
+    transition    : var(--transition);
+    box-shadow    : var(--ombre);
+}
+
+.carte-service:hover {
+    transform         : translateY(-5px);
+    border-top-color  : var(--or);
+    box-shadow        : var(--ombre-forte);
+}
+
+/* Ligne dorée décorative au-dessus du titre de chaque carte service */
+.carte-service h3::before {
+    content    : '';
+    display    : block;
+    width      : 32px;
+    height     : 2px;
+    background : var(--or);
+    margin     : 0 auto 14px;
+}
+
+.carte-service h3 {
+    font-size     : 16px;
+    color         : var(--bleu-nuit);
+    margin-bottom : 8px;
+}
+
+.carte-service p {
+    font-size   : 13px;
+    color       : var(--texte-gris);
+    line-height : 1.6;
+}
+
+/* ---- 11. Grille chambres ---- */
+.grille-chambres {
+    display         : flex;
+    gap             : 28px;
+    justify-content : center;
+    flex-wrap       : wrap;
+}
+
+.carte-chambre {
+    background    : var(--blanc);
+    border-radius : var(--rayon);
+    overflow      : hidden;
+    width         : 330px;
+    box-shadow    : var(--ombre);
+    transition    : var(--transition);
+}
+
+.carte-chambre:hover {
+    transform  : translateY(-4px);
+    box-shadow : var(--ombre-forte);
+}
+
+.carte-chambre img {
+    width      : 100%;
+    height     : 210px;
+    object-fit : cover;
+}
+
+.carte-chambre .info-chambre {
+    padding : 22px;
+}
+
+.carte-chambre h3 {
+    font-size     : 18px;
+    color         : var(--bleu-nuit);
+    margin-bottom : 8px;
+}
+
+.carte-chambre > .info-chambre > p {
+    font-size     : 13px;
+    color         : var(--texte-gris);
+    line-height   : 1.6;
+    margin-bottom : 14px;
+}
+
+.carte-chambre .prix {
+    font-size     : 22px;
+    color         : var(--or);
+    font-weight   : bold;
+    margin-bottom : 14px;
+}
+
+/* Unité "/ nuit" en petit */
+.carte-chambre .prix span {
+    font-size   : 13px;
+    color       : #aaaaaa;
+    font-weight : normal;
+}
+
+/* Badges d'équipements */
+.equipements {
+    display   : flex;
+    flex-wrap : wrap;
+    gap       : 6px;
+    margin-bottom : 16px;
+}
+
+.equipements li {
+    background    : var(--gris-moyen);
+    font-size     : 12px;
+    padding       : 4px 10px;
+    border-radius : 20px;
+    color         : var(--texte-gris);
+}
+
+/* ---- 12. Section CTA ---- */
+#cta {
+    background : linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+                 url('../images/chambre.jpg') center / cover no-repeat;
+    text-align : center;
+    color      : var(--blanc);
+    padding    : 90px 40px;
+}
+
+#cta h2 {
+    font-size      : 34px;
+    margin-bottom  : 14px;
+    letter-spacing : 2px;
+}
+
+#cta p {
+    font-size     : 16px;
+    color         : #dddddd;
+    margin-bottom : 30px;
+}
+
+/* ---- 13. Page Services complète ---- */
+#services-complets {
+    background : var(--gris-clair);
+}
+
+.grille-services-grande {
+    display         : flex;
+    gap             : 24px;
+    justify-content : center;
+    flex-wrap       : wrap;
+    max-width       : 1100px;
+    margin          : 0 auto;
+}
+
+.carte-service-grande {
+    background    : var(--blanc);
+    border-radius : var(--rayon);
+    overflow      : hidden;
+    width         : 280px;
+    box-shadow    : var(--ombre);
+    transition    : var(--transition);
+}
+
+.carte-service-grande:hover {
+    transform  : translateY(-4px);
+    box-shadow : var(--ombre-forte);
+}
+
+.carte-service-grande .entete-service {
+    background : var(--bleu-nuit);
+    padding    : 26px;
+    text-align : center;
+}
+
+.carte-service-grande .entete-service .icone {
+    font-size     : 42px;
+    margin-bottom : 10px;
+}
+
+.carte-service-grande .entete-service h3 {
+    color          : var(--or);
+    font-size      : 17px;
+    letter-spacing : 1px;
+}
+
+.carte-service-grande .corps-service {
+    padding : 20px;
+}
+
+.carte-service-grande .corps-service p {
+    font-size     : 14px;
+    color         : var(--texte-gris);
+    line-height   : 1.7;
+    margin-bottom : 10px;
+}
+
+/* Horaire affiché en italique doré */
+.carte-service-grande .corps-service .horaire {
+    font-size  : 13px;
+    color      : var(--or);
+    font-style : italic;
+}
+
+/* ---- 14. Section Réservation (fond sombre) ---- */
+#reservation {
+    background : var(--bleu-nuit);
+}
+
+#reservation .titre-section {
+    color : var(--or);
+}
+
+/* Trait blanc sous le titre (fond sombre) */
+#reservation .titre-section::after {
+    background : var(--blanc);
+}
+
+#reservation .sous-titre-section {
+    color : #aaaaaa;
+}
+
+/* ---- 15. Formulaires généraux ---- */
+.formulaire-container {
+    max-width     : 600px;
+    margin        : 0 auto;
+    background    : var(--blanc);
+    padding       : 40px;
+    border-radius : var(--rayon);
+    box-shadow    : var(--ombre);
+}
+
+.formulaire-container h2 {
+    text-align    : center;
+    color         : var(--bleu-nuit);
+    font-size     : 24px;
+    margin-bottom : 6px;
+}
+
+.formulaire-container .sous-titre {
+    text-align    : center;
+    color         : var(--texte-gris);
+    font-size     : 14px;
+    margin-bottom : 28px;
+}
+
+/* Groupe label + input */
+.groupe-champ {
+    margin-bottom : 18px;
+}
+
+.groupe-champ label {
+    display       : block;
+    font-size     : 14px;
+    color         : var(--bleu-nuit);
+    margin-bottom : 6px;
+    font-weight   : bold;
+}
+
+/* Styles communs à tous les champs */
+.groupe-champ input,
+.groupe-champ select,
+.groupe-champ textarea {
+    width         : 100%;
+    padding       : 12px 14px;
+    border        : 1.5px solid #dddddd;
+    border-radius : var(--rayon);
+    font-size     : 14px;
+    font-family   : Georgia, serif;
+    color         : var(--texte);
+    background    : var(--blanc);
+    transition    : border-color 0.3s;
+}
+
+/* Focus sur un champ */
+.groupe-champ input:focus,
+.groupe-champ select:focus,
+.groupe-champ textarea:focus {
+    outline      : none;
+    border-color : var(--or);
+}
+
+/* Champ avec erreur de validation */
+.groupe-champ input.invalide,
+.groupe-champ select.invalide,
+.groupe-champ textarea.invalide {
+    border-color : #e74c3c;
+}
+
+/* Message d'erreur sous un champ */
+.erreur {
+    display    : block;
+    color      : #e74c3c;
+    font-size  : 12px;
+    margin-top : 4px;
+    min-height : 16px;
+}
+
+.groupe-champ textarea {
+    resize : vertical;
+    height : 100px;
+}
+
+/* Deux champs côte à côte */
+.ligne-champs {
+    display : flex;
+    gap     : 16px;
+}
+
+.ligne-champs .groupe-champ {
+    flex : 1;
+}
+
+/* Checkbox personnalisée */
+.groupe-champ.checkbox {
+    display     : flex;
+    align-items : flex-start;
+    gap         : 10px;
+    margin-top  : 8px;
+}
+
+.groupe-champ.checkbox input[type="checkbox"] {
+    width      : 18px;
+    height     : 18px;
+    margin-top : 2px;
+    flex-shrink: 0;
+}
+
+.groupe-champ.checkbox label {
+    font-size   : 13px;
+    color       : var(--texte-gris);
+    font-weight : normal;
+    margin-bottom: 0;
+}
+
+/* ---- 16. Formulaire sombre (réservation) ---- */
+.formulaire-sombre {
+    background : rgba(255, 255, 255, 0.05);
+    border     : 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.formulaire-sombre h2,
+.formulaire-sombre .sous-titre {
+    color : var(--blanc);
+}
+
+.formulaire-sombre .groupe-champ label {
+    color : #cccccc;
+}
+
+.formulaire-sombre .groupe-champ input,
+.formulaire-sombre .groupe-champ select,
+.formulaire-sombre .groupe-champ textarea {
+    background   : rgba(255, 255, 255, 0.08);
+    border-color : rgba(255, 255, 255, 0.20);
+    color        : var(--blanc);
+}
+
+.formulaire-sombre .groupe-champ input::placeholder,
+.formulaire-sombre .groupe-champ textarea::placeholder {
+    color : #999999;
+}
+
+.formulaire-sombre .groupe-champ input:focus,
+.formulaire-sombre .groupe-champ select:focus {
+    border-color : var(--or);
+}
+
+.formulaire-sombre .groupe-champ select option {
+    background : var(--bleu-nuit);
+    color      : var(--blanc);
+}
+
+/* ---- 17. Messages de retour après soumission ---- */
+.message-succes {
+    display       : none;
+    background    : #2ecc71;
+    color         : var(--blanc);
+    text-align    : center;
+    padding       : 14px;
+    border-radius : var(--rayon);
+    margin-top    : 16px;
+    font-size     : 15px;
+}
+
+.message-erreur-form {
+    display       : none;
+    background    : #e74c3c;
+    color         : var(--blanc);
+    text-align    : center;
+    padding       : 14px;
+    border-radius : var(--rayon);
+    margin-top    : 16px;
+    font-size     : 15px;
+}
+
+/* ---- 18. Pages d'authentification ---- */
+.page-auth {
+    background     : var(--gris-clair);
+    min-height     : calc(100vh - 65px - 80px);
+    display        : flex;
+    align-items    : center;
+    justify-content: center;
+    padding        : 40px;
+}
+
+.page-auth .formulaire-container {
+    width : 100%;
+}
+
+/* Lien "Pas encore de compte ? Créez-en un" */
+.lien-auth {
+    text-align : center;
+    margin-top : 20px;
+    font-size  : 14px;
+    color      : var(--texte-gris);
+}
+
+.lien-auth a {
+    color       : var(--or);
+    font-weight : bold;
+}
+
+.lien-auth a:hover {
+    text-decoration : underline;
+}
+
+/* ---- 19. Footer ---- */
+footer {
+    background : #111111;
+    color      : #aaaaaa;
+    text-align : center;
+    padding    : 28px 40px;
+    font-size  : 13px;
+}
+
+footer span {
+    color : var(--or);
+}
+
+footer a {
+    color : #aaaaaa;
+}
+
+footer a:hover {
+    color : var(--or);
+}
+
+/* ---- 20. Responsive basique ---- */
+@media (max-width: 768px) {
+    nav {
+        padding : 0 20px;
+    }
+
+    nav ul {
+        gap : 14px;
+    }
+
+    nav ul li a {
+        font-size : 12px;
+    }
+
+    #hero h1 {
+        font-size : 34px;
+    }
+
+    section {
+        padding : 50px 20px;
+    }
+
+    .ligne-champs {
+        flex-direction : column;
+        gap            : 0;
+    }
+
+    #apropos img {
+        width : 100%;
+    }
+
+    .grille-galerie {
+        grid-template-columns : repeat(2, 1fr);
+    }
+}
+
+/* ---- 21. Galerie photo ---- */
+#galerie-section {
+    background : var(--blanc);
+}
+
+.grille-galerie {
+    display               : grid;
+    grid-template-columns : repeat(3, 1fr);
+    gap                   : 16px;
+    max-width             : 1000px;
+    margin                : 0 auto;
+}
+
+.grille-galerie img {
+    width         : 100%;
+    height        : 230px;
+    object-fit    : cover;
+    border-radius : var(--rayon);
+    filter        : brightness(0.92);
+    transition    : var(--transition);
+}
+
+.grille-galerie img:hover {
+    filter    : brightness(1.05);
+    transform : scale(1.02);
+    box-shadow: var(--ombre-forte);
+}
+
+/* Image large sur toute la largeur */
+.grille-galerie img.large {
+    grid-column : span 2;
+    height      : 300px;
+}
+
+/* ---- 22. Temoignages clients ---- */
+#temoignages {
+    background : var(--gris-clair);
+}
+
+.grille-temoignages {
+    display         : flex;
+    gap             : 28px;
+    justify-content : center;
+    flex-wrap       : wrap;
+    max-width       : 1000px;
+    margin          : 0 auto;
+}
+
+.carte-temoignage {
+    background    : var(--blanc);
+    border-radius : var(--rayon);
+    padding       : 30px;
+    width         : 290px;
+    box-shadow    : var(--ombre);
+    border-left   : 4px solid var(--or);
+}
+
+/* Etoiles de notation en Unicode (pas d'emoji) */
+.carte-temoignage .etoiles {
+    color          : var(--or);
+    font-size      : 18px;
+    letter-spacing : 4px;
+    margin-bottom  : 14px;
+}
+
+.carte-temoignage .commentaire {
+    font-size     : 14px;
+    color         : #555555;
+    line-height   : 1.9;
+    font-style    : italic;
+    margin-bottom : 18px;
+}
+
+.carte-temoignage .client {
+    font-size     : 15px;
+    color         : var(--bleu-nuit);
+    font-weight   : bold;
+    margin-bottom : 4px;
+}
+
+.carte-temoignage .pays {
+    font-size : 13px;
+    color     : var(--texte-gris);
+}
+
+/* ---- 23. Page Contact ---- */
+#contact {
+    background : var(--blanc);
+}
+
+.grille-contact {
+    display         : flex;
+    gap             : 50px;
+    align-items     : flex-start;
+    flex-wrap       : wrap;
+    justify-content : center;
+    max-width       : 1000px;
+    margin          : 0 auto;
+}
+
+.infos-contact {
+    flex      : 1;
+    min-width : 280px;
+}
+
+.infos-contact h3 {
+    font-size     : 20px;
+    color         : var(--bleu-nuit);
+    margin-bottom : 24px;
+}
+
+.infos-contact ul li {
+    padding       : 12px 16px;
+    margin-bottom : 12px;
+    font-size     : 14px;
+    color         : #555555;
+    border-left   : 3px solid var(--or);
+    background    : var(--gris-clair);
+    border-radius : 0 var(--rayon) var(--rayon) 0;
+}
+
+.infos-contact ul li strong {
+    display        : block;
+    color          : var(--bleu-nuit);
+    margin-bottom  : 3px;
+    font-size      : 11px;
+    letter-spacing : 1px;
+    text-transform : uppercase;
+}
+
+/* Encadre "carte" placeholder */
+.carte-placeholder {
+    width           : 100%;
+    height          : 180px;
+    background      : var(--gris-moyen);
+    border-radius   : var(--rayon);
+    display         : flex;
+    align-items     : center;
+    justify-content : center;
+    margin-top      : 20px;
+    color           : var(--texte-gris);
+    font-size       : 14px;
+    border          : 2px dashed #cccccc;
+    letter-spacing  : 1px;
+}
+
+/* Partie formulaire dans la page Contact */
+.formulaire-contact {
+    flex      : 1;
+    min-width : 280px;
+}
+
+.formulaire-contact h3 {
+    font-size     : 20px;
+    color         : var(--bleu-nuit);
+    margin-bottom : 24px;
+}
